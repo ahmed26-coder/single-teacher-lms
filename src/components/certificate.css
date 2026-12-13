@@ -1,0 +1,26 @@
+.diploma{position:relative;overflow:hidden;border-radius:26px;background:#fffdf9;border:2px solid var(--brand);box-shadow:var(--shadow-pop);isolation:isolate}
+.diploma-grid{position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,var(--hero-grid,#775bc513) 1px,transparent 1px) center/40px 40px,linear-gradient(to bottom,var(--hero-grid,#775bc513) 1px,transparent 1px) center/40px 40px;mask-image:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 85%)}
+.diploma-frame{position:relative;margin:14px;border:2px solid var(--gold);border-radius:18px;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;background:radial-gradient(ellipse at 78% 20%,var(--hero-glow,#e4e0ff) 0%,transparent 52%),#fffdfa}
+.diploma-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px dashed var(--brand-line)}
+.diploma-head b{font-size:15px;font-weight:850}
+.diploma-head small{font-size:11px;color:var(--brand);font-weight:750}
+.diploma-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(12px,2vw,30px);align-items:center}
+.diploma-copy{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.diploma-title{font-size:clamp(19px,2.5vw,32px);font-weight:900;color:var(--brand);line-height:1.4}
+.diploma-light{font-size:clamp(11px,1.1vw,15px);color:#6b708c;font-weight:600}
+.diploma-name{font-size:clamp(22px,3.2vw,40px);font-weight:900;color:#121937;line-height:1.35;border-bottom:3px solid var(--gold);padding-bottom:6px;padding-inline:14px;max-width:100%;overflow-wrap:anywhere}
+.diploma-course{font-size:clamp(15px,1.9vw,24px);font-weight:850;color:var(--brand);line-height:1.45}
+.diploma-note{font-size:clamp(10px,1vw,13px);color:#4a4f6b;line-height:1.9;max-width:46ch}
+.diploma-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.diploma-meta span{display:flex;flex-direction:column;gap:1px;padding:6px 12px;border-radius:11px;background:color-mix(in srgb,var(--brand) 7%,white);border:1px solid var(--brand-line);font-size:11.5px;font-weight:700;color:#3d4160;min-width:104px}
+.diploma-meta b{font-size:10px;font-weight:800;color:var(--brand)}
+.diploma-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin-top:10px;padding-top:10px;border-top:1px dashed var(--brand-line)}
+.diploma-art{position:relative;aspect-ratio:640/620;min-height:200px}
+.diploma-halo{position:absolute;inset-inline-start:12%;top:17%;width:76%;aspect-ratio:1;border-radius:50%;background:var(--hero-halo,linear-gradient(142deg,#d3ccff,#9d8aee));box-shadow:inset 6px 8px 30px #fff2}
+.diploma-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:74%;height:92%;object-fit:contain;object-position:bottom center}
+.diploma-icon{position:absolute;left:2%;top:12%;width:26%;height:auto;transform:rotate(-10deg);filter:drop-shadow(0 8px 10px #2b1c6822);animation:glide 7s ease-in-out infinite}
+.diploma-seal{position:absolute;inset-inline-end:2%;bottom:6%;display:grid;place-items:center;gap:0;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,var(--gold),#f59e0b);color:#3a2000;box-shadow:0 8px 18px #b4530933;font-size:10px;font-weight:900}
+.diploma-ribbon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,white);border:1px solid var(--brand-line);font-size:11.5px;font-weight:700;color:var(--brand)}
+.dark .diploma{background:#fdfbff;color:#121937}
+@media(max-width:860px){.diploma-body{grid-template-columns:1fr}.diploma-art{order:-1;max-width:300px;margin-inline:auto;width:100%;aspect-ratio:1}.diploma-frame{margin:8px;padding:14px}.diploma-icon{width:22%}}
+@media print{.diploma{box-shadow:none;border-width:2px}.diploma-frame{margin:8px}}

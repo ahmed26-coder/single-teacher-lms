@@ -1,0 +1,254 @@
+.clip {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 18px;
+  color: #fff;
+  background: #090c20;
+  container-type: inline-size;
+  isolation: isolate;
+  user-select: none;
+  width: 100%;
+}
+.clip-full,
+.clip:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.clip-video,
+.video-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+}
+.video-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.center-play {
+  width: clamp(53px, 10cqw, 81px);
+  height: clamp(53px, 10cqw, 81px);
+  background: white;
+  color: #6542e9;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #ffffff35;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  padding-left: 4px;
+}
+.center-play:hover {
+  transform: scale(1.07);
+}
+.clip-tools {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 38px 14px 6px;
+  background: linear-gradient(transparent, #03061aaf 60%, #03061af5);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.clip-tools > * {
+  pointer-events: auto;
+}
+.clip-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: -5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.clip-controls svg {
+  width: 20px;
+  height: 20px;
+}
+.clip-controls button,
+.clip-options button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9px;
+}
+.clip-controls button:hover,
+.clip-options button:hover {
+  background: #ffffff2e;
+}
+.clip-controls span {
+  margin-inline: 9px;
+}
+.clip-seek {
+  appearance: none;
+  height: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin: 8px 0 1px;
+  border-radius: 20px;
+}
+.clip-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 100%;
+}
+.clip-options {
+  position: absolute;
+  bottom: 57px;
+  right: 15px;
+  background: #161933f5;
+  border: 1px solid #ffffff20;
+  backdrop-filter: blur(6px);
+  border-radius: 14px;
+  padding: 5px 14px 10px;
+  font-size: 13px;
+  max-height: calc(100% - 63px);
+  overflow-y: auto;
+}
+.clip-options button {
+  padding-inline: 6px;
+}
+.clip-options .on {
+  background: #6644df;
+}
+.hide-controls .clip-tools:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+.hide-controls .clip-tools:not(:focus-within) > * {
+  pointer-events: none;
+}
+.lesson-slide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-inline: 5%;
+  background: linear-gradient(-90deg, #101432 38%, #10143200 78%);
+}
+.slide-txt {
+  width: 53%;
+  margin-top: -3%;
+  text-shadow: 0 2px 8px #0b1327aa;
+}
+.slide-txt b {
+  display: block;
+  color: #ffc667;
+  font-size: clamp(12px, 2.45cqw, 42px);
+}
+.slide-txt p {
+  font-size: clamp(12px, 2.9cqw, 52px);
+  font-weight: 700;
+  line-height: 1.75;
+  margin-block: 1.8cqw;
+  animation: fade 0.6s ease;
+}
+.slide-txt i {
+  display: inline-block;
+  width: 4cqw;
+  height: 4px;
+  border-radius: 10px;
+  margin-inline-end: 6px;
+  background: #ffffff45;
+}
+.slide-txt .now {
+  background: #967bff;
+}
+[lang='en'] .lesson-slide {
+  background: linear-gradient(90deg, #101432 38%, #10143200 78%);
+}
+[lang='en'] .clip:has(.lesson-slide) video {
+  transform: scaleX(-1);
+}
+[lang='en'] .slide-txt p {
+  font-size: clamp(11px, 2.35cqw, 46px);
+  line-height: 1.5;
+}
+.watermark {
+  position: absolute;
+  font: 600 clamp(9px, 1.45cqw, 16px)/1.7 var(--body);
+  color: #ffffff90;
+  animation: float-name 27s ease-in-out infinite alternate;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+@keyframes float-name {
+  0% {
+    left: 6%;
+    top: 8%;
+  }
+  30% {
+    left: 51%;
+    top: 12%;
+  }
+  62% {
+    left: 51%;
+    top: 68%;
+  }
+  100% {
+    left: 5%;
+    top: 69%;
+  }
+}
+@container (max-width:540px) {
+  .clip-tools {
+    padding: 18px 9px 0;
+  }
+  .clip-controls {
+    font-size: 10px;
+    gap: 0;
+  }
+  .clip-controls span {
+    margin-inline: 1px;
+  }
+  .clip-controls button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .clip-controls .long-controls {
+    display: none;
+  }
+  .clip-options {
+    bottom: 7px;
+    max-height: calc(100% - 14px);
+    right: 7px;
+  }
+  .slide-txt {
+    width: 60%;
+  }
+  .slide-txt p {
+    line-height: 1.5;
+  }
+  .slide-txt i {
+    height: 3px;
+  }
+  .clip-seek {
+    height: 4px;
+  }
+}
+@media (max-width: 767px) {
+  .clip {
+    border-radius: 14px;
+  }
+}
